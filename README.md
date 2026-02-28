@@ -1,6 +1,6 @@
 # Adaptive GER
 
-This repository is the official implementation of 'Confident and Adaptive Generative Speech Recognition via Risk Control' (ICLR 2026 paper) — adaptive hypothesis selection for LLM-based ASR error correction with finite-sample statistical guarantees.  It provides a 4-stage pipeline that selects how many ASR hypotheses to pass to an LLM using **Learn Then Test (LTT)**, **Conformal Risk Control (CRC)**, and **Pareto testing** with statistical guarantees.
+This repository is the official implementation of 'Confident and Adaptive Generative Speech Recognition via Risk Control' (ICLR 2026 paper) — adaptive hypothesis selection for LLM-based ASR error correction with finite-sample statistical guarantees.  It provides a 4-stage pipeline that selects how many ASR hypotheses to pass to an LLM using **Learn Then Test (LTT)** and **Pareto testing** with statistical guarantees.
 
 - **Paper**: [OpenReview](https://openreview.net/forum?id=ck5T7QeiDh) *(ICLR 2026; arXiv link will be added upon publication)*
 
