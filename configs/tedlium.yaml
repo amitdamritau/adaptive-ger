@@ -16,8 +16,14 @@ beta: 1.25
 n_trials: 50
 calib_fraction: 0.4
 
-# LLM (Stage 3)
+# LLM (Stage 3: finetune + inference)
 llm_model: meta-llama/Llama-2-7b-hf
 lora_r: 16
 lora_alpha: 32
-# lora_checkpoint: path/to/trained/lora  # set or use --checkpoint
+# Optional: hf_token or set HF_TOKEN for gated models
+# num_train_epochs: 5
+# per_device_train_batch_size: 4
+# gradient_accumulation_steps: 8
+# learning_rate: 1e-4
+# load_in_4bit: false  # or use --use_4bit when running finetune_llm.py
+# lora_checkpoint: path/to/trained/lora  # for run_llm_inference if not using finetuned_lora/final_model
