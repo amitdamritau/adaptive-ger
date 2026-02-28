@@ -9,6 +9,7 @@ beam_width: 60
 # Stage 4 risk control
 gamma: 1.0
 tau: 0.05
+max_set_size: 5
 alpha_range: [0.017, 0.03]  # ~1.7%–3% in decimal
 delta: 0.25
 B: 1.25

@@ -73,7 +73,7 @@ def analyze_and_print(results: dict, method_name: str, config: dict) -> None:
     cfg = results["config"]
     max_size = cfg.get("max_set_size", 5)
     alpha = cfg.get("alpha", 0.05)
-    delta = cfg.get("delta", 0.1)
+    delta = cfg.get("delta", 0.25)
 
     tri = pd.DataFrame(trials)
     print(f"\n{'='*60}")

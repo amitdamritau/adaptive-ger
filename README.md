@@ -6,7 +6,7 @@ This repository is the official implementation of 'Confident and Adaptive Genera
 
 ## Pipeline order
 
-Run the following scripts **in this order** (each stage consumes the output of the previous one):
+Run the following scripts **in this order** (each stage consumes the output of the previous one). All scripts write under `--output_dir` unless overridden (e.g. `--hypotheses_csv`, `--llm_dataset_dir`, `--input_csv`). **Step 1** assumes the manifest CSV is already prepared (see Quick Start step 1).
 
 | Step | Script | Output / purpose |
 |------|--------|------------------|
@@ -15,6 +15,9 @@ Run the following scripts **in this order** (each stage consumes the output of t
 | 3 | `scripts/finetune_llm.py` | LoRA checkpoint (train on Contract 2) |
 | 4 | `scripts/run_llm_inference.py` | `risk_control_input.csv` (Contract 3) |
 | 5 | `scripts/run_risk_control.py` | Printed results + optional Pareto plot |
+
+Default file propagation (with `--output_dir ./out`):  
+`./out/hypotheses.csv` → `./out/llm_dataset/{train,val,test}.csv` → `./out/finetuned_lora/` (checkpoint) → `./out/risk_control_input.csv` → risk control reads `./out/risk_control_input.csv`.
 
 ## Quick Start
 
@@ -73,7 +76,7 @@ Run the following scripts **in this order** (each stage consumes the output of t
 | prompt_setsize_1 … prompt_setsize_5 | Prompt with first 1…5 hypotheses |
 | hyp_1 … hyp_5, score_1 … score_5 | Carried from Contract 1          |
 
-### Contract 3 – risk_control_input.csv (Stage 3 output)
+### Contract 3 – risk_control_input.csv (Stage 3b: LLM inference output)
 
 | Column               | Description                                  |
 |----------------------|----------------------------------------------|
