@@ -1,0 +1,22 @@
+# Core (pinned for reproducibility)
+numpy==1.26.4
+pandas==2.2.0
+scipy==1.11.4
+PyYAML==6.0.1
+tqdm==4.66.1
+
+# Stage 1 (optional: run in env with Whisper)
+openai-whisper==20231117
+num2words==0.5.13
+
+# Stage 2 – no extra deps beyond core
+
+# Stage 3 (optional: run in env with GPU)
+torch==2.2.0
+transformers==4.38.0
+peft==0.10.0
+evaluate==0.4.2
+accelerate==0.27.0
+
+# Stage 4
+matplotlib==3.8.2
